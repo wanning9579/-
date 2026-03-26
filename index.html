@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="北陸自駕">
+    <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Car_icon_alone.png/120px-Car_icon_alone.png">
+
+    <title>北陸・中部自駕攻略 companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FDFDFD; 
+            --text-main: #333333;
+            --text-sub: #888888;
+            --accent-red: #D7282F; 
+            --accent-indigo: #003066; 
+            --accent-green: #377E4D; 
+            --accent-orange: #E87A30; 
+            --card-bg: #FFFFFF;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            --border-radius: 16px;
+            --safe-area-bottom: env(safe-area-inset-bottom);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: contain;
+            padding-bottom: calc(60px + var(--safe-area-bottom));
+        }
+
+        header {
+            background-color: var(--card-bg);
+            padding: 20px 20px 10px;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        header h1 { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--accent-indigo); }
+        header .date-range { font-size: 0.8rem; color: var(--text-sub); }
+
+        main { padding: 20px; }
+
+        .day-weather {
+            background-color: #F0F4F8; padding: 12px 16px; border-radius: 12px;
+            margin-bottom: 16px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-indigo);
+        }
+        .weather-info { display: flex; align-items: center; gap: 8px; }
+        .temp { font-weight: 500; }
+
+        .itinerary-card {
+            background-color: var(--card-bg); border-radius: var(--border-radius);
+            padding: 18px; margin-bottom: 20px; box-shadow: var(--card-shadow);
+            border-left: 5px solid transparent; position: relative;
+        }
+
+        .card-attraction { border-left-color: var(--accent-green); }
+        .card-restaurant { border-left-color: var(--accent-orange); }
+        .card-transport { border-left-color: var(--accent-indigo); }
+
+        .card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
+        .card-category { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; color: white; }
+        .cat-attraction { background-color: var(--accent-green); }
+        .cat-restaurant { background-color: var(--accent-orange); }
+        .cat-transport { background-color: var(--accent-indigo); }
+
+        .card-time { font-size: 0.8rem; color: var(--text-sub); font-weight: bold;}
+        .card-title { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        .card-location { font-size: 0.85rem; color: var(--text-sub); margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+        .mapcode-badge { font-family: monospace; background: #f0f0f0; padding: 2px 6px; border-radius: 4px; color: var(--accent-indigo); font-weight: bold; display: inline-block; width: fit-content;}
+
+        .nav-btn {
+            background-color: #FFFFFF; color: var(--accent-indigo); border: 1px solid var(--accent-indigo);
+            padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 500;
+            cursor: pointer; display: flex; align-items: center; gap: 6px; text-decoration: none;
+            position: absolute; right: 18px; bottom: 18px; transition: background 0.2s;
+        }
+
+        .guide-duties { border-top: 1px solid #EEEEEE; padding-top: 12px; margin-top: 12px; font-size: 0.85rem; line-height: 1.6; }
+        .guide-story { color: var(--text-main); margin-bottom: 8px; }
+        .guide-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .tag { font-size: 0.7rem; padding: 3px 10px; border-radius: 4px; font-weight: 700; color: white; }
+        .tag-must-eat { background-color: #E63946; }
+        .tag-must-order { background-color: #F4A261; }
+        .tag-must-buy { background-color: #2A9D8F; }
+        .tag-res-id { background-color: #6C5CE7; font-family: monospace; }
+        .bold-highlight { font-weight: 700; text-decoration: underline; }
+
+        .bottom-nav {
+            background-color: var(--card-bg); box-shadow: 0 -1px 4px rgba(0,0,0,0.03);
+            position: fixed; bottom: 0; left: 0; width: 100%; height: calc(60px + var(--safe-area-bottom));
+            display: flex; align-items: center; justify-content: space-around; z-index: 200;
+            padding-bottom: var(--safe-area-bottom);
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-sub); text-decoration: none; font-size: 0.65rem; gap: 4px; }
+        .nav-item.active { color: var(--accent-indigo); }
+        .nav-icon { font-size: 1.4rem; }
+
+        .tools-section { display: none; padding: 20px; }
+        .tools-section.active { display: block; }
+        .tools-card { background-color: var(--card-bg); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .tools-title { font-weight: 700; margin-bottom: 12px; color: var(--accent-indigo); border-bottom: 2px solid #f0f0f0; padding-bottom: 8px;}
+        
+        .mapcode-list { font-size: 0.85rem; }
+        .mapcode-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee; align-items: center;}
+        .mapcode-item strong { color: var(--accent-indigo); font-family: monospace; background: #f4f6f9; padding: 2px 6px; border-radius: 4px;}
+
+        @media (min-width: 768px) {
+            main { max-width: 600px; margin: 0 auto; }
+            .bottom-nav { max-width: 600px; left: 50%; transform: translateX(-50%); border-radius: 20px 20px 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>北陸・中部自駕攻略 companion</h1>
+            <div class="date-range">2026/5/30 - 6/7</div>
+        </div>
+        <div style="color: var(--accent-indigo);">🚗</div>
+    </header>
+
+    <main id="main-content">
+        <div id="itinerary-page">
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">🌤️</span><span class="day-text">Day 1 (5/30) - <strong>福井</strong></span></div>
+                <div class="weather-info"><span class="temp">22°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-transport">
+                <div class="card-header"><div class="card-time">AM 10:30</div><span class="card-category cat-transport">Transport</span></div>
+                <h3 class="card-title">小松機場 取車 (NISSAN)</h3>
+                <div class="card-location"><span>📍 日產租車 小松機場店</span><span class="mapcode-badge">Mapcode: 120 133 260*20</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">✈️ 航班抵達後，前往櫃檯出示預約單取車，檢查 ETC 卡片。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">PM 2:00</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">丸岡城</h3>
+                <div class="card-location"><span>📍 福井縣坂井市</span><span class="mapcode-badge">Mapcode: 63 828 810*86</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏯 日本最古老現存天守之一，外號「霞之城」。階梯陡峭需注意。</div>
+                    <div class="guide-tags"><span class="tag tag-must-buy">必買：丸岡城獨特御朱印</span></div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 7:00</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">三國隱居處 (海鮮/螃蟹)</h3>
+                <div class="card-location"><span>📍 三國港</span><span class="mapcode-badge">Mapcode: 258 034 511*22</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🦀 位於港邊，以新鮮活蟹與海鮮料理聞名，補充優質高蛋白。</div>
+                    <div class="guide-tags"><span class="tag tag-must-eat">必點：越前海鮮特盛</span></div>
+                </div>
+            </div>
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">☁️</span><span class="day-text">Day 2 (5/31) - <strong>越前文化</strong></span></div>
+                <div class="weather-info"><span class="temp">24°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">AM 09:30</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">永平寺</h3>
+                <div class="card-location"><span>📍 福井縣吉田郡</span><span class="mapcode-badge">Mapcode: 63 836 210*84</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🌲 曹洞宗大本山，被古木環繞的靜謐禪寺。<span class="bold-highlight">必看</span> 壯觀的木造迴廊。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 12:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">Kenzo 蕎麥麵 (松岡)</h3>
+                <div class="card-location"><span>📍 永平寺町</span><span class="mapcode-badge">Mapcode: 63 743 111*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍜 當地極高分的越前蘿蔔泥蕎麥麵，麵條帶有嚼勁。</div>
+                    <div class="guide-tags"><span class="tag tag-must-eat">必吃：辛味蘿蔔泥蕎麥麵</span></div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">PM 2:30</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">一乘谷朝倉氏遺跡</h3>
+                <div class="card-location"><span>📍 福井市</span><span class="mapcode-badge">Mapcode: 63 478 332*14</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">⚔️ 戰國時代的龐大城下町遺跡，被稱為日本的龐貝城。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 6:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">Marusanya 敦賀站前</h3>
+                <div class="card-location"><span>📍 敦賀市</span><span class="mapcode-badge">Mapcode: 162 445 777*33</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🐟 魚店直營的海鮮餐廳，生魚片新鮮度滿分。</div>
+                </div>
+            </div>
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">☀️</span><span class="day-text">Day 3 (6/1) - <strong>滋賀/大垣</strong></span></div>
+                <div class="weather-info"><span class="temp">25°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">AM 09:00</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">氣比神宮</h3>
+                <div class="card-location"><span>📍 敦賀市</span><span class="mapcode-badge">Mapcode: 162 555 111*12</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">⛩️ 越前國一宮，擁有日本三大木造大鳥居之一。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 12:00</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">麵屋 江陽軒 (彥根站前)</h3>
+                <div class="card-location"><span>📍 彥根市</span><span class="mapcode-badge">Mapcode: 101 376 111*22</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍜 滋賀縣名店，湯頭清爽卻層次豐富的醬油拉麵。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">PM 2:00</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">彥根城</h3>
+                <div class="card-location"><span>📍 滋賀縣彥根市</span><span class="mapcode-badge">Mapcode: 101 375 707*25</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏯 國寶五城之一，可眺望琵琶湖美景，還有可愛的吉祥物彥根喵。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 7:00</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">大垣魚市場 - 東大垣</h3>
+                <div class="card-location"><span>📍 大垣市</span><span class="mapcode-badge">Mapcode: 24 227 410*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍻 在地人推薦的海鮮居酒屋，氣氛熱鬧。</div>
+                </div>
+            </div>
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">🌤️</span><span class="day-text">Day 4 (6/2) - <strong>岐阜/名古屋</strong></span></div>
+                <div class="weather-info"><span class="temp">26°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">AM 09:00</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">大垣城</h3>
+                <div class="card-location"><span>📍 大垣市</span><span class="mapcode-badge">Mapcode: 24 227 410*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏯 關原之戰西軍的根據地，周圍水鄉風景優美。</div>
+                    <div class="guide-tags"><span class="tag tag-must-eat">必吃：大垣名物 水饅頭</span></div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 12:00</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">蕎麥正 Matsui (郡上八幡)</h3>
+                <div class="card-location"><span>📍 郡上市</span><span class="mapcode-badge">Mapcode: 403 025 262*44</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍜 使用當地清澈湧水製作的頂級蕎麥麵。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">PM 2:00</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">郡上八幡城</h3>
+                <div class="card-location"><span>📍 岐阜縣郡上市</span><span class="mapcode-badge">Mapcode: 403 025 262*44</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏯 日本最美的山城之一，木造重建天守閣。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 7:00</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">Rikidou 拉麵 (名鐵岐阜)</h3>
+                <div class="card-location"><span>📍 岐阜市</span><span class="mapcode-badge">Mapcode: 28 534 111*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍜 以超粗麵條與濃郁沾麵聞名的排隊名店。</div>
+                    <div class="guide-tags"><span class="tag tag-must-order">必點：淒平麵 (超寬麵)</span></div>
+                </div>
+            </div>
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">☀️</span><span class="day-text">Day 5 (6/3) - <strong>名古屋市區</strong></span></div>
+                <div class="weather-info"><span class="temp">27°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">AM 10:00</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">名古屋城</h3>
+                <div class="card-location"><span>📍 名古屋市</span><span class="mapcode-badge">Mapcode: 4 348 601*15</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏯 德川家康下令建造，金鯱是最大特徵。<span class="bold-highlight">必看</span> 金碧輝煌的本丸御殿。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 12:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">拉麵 藤花 (淺間町)</h3>
+                <div class="card-location"><span>📍 名古屋西區</span><span class="mapcode-badge">Mapcode: 4 317 222*33</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍜 湯底清透、雞油香氣十足的鹽味與醬油拉麵。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">PM 3:00</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">熱田神宮</h3>
+                <div class="card-location"><span>📍 名古屋市</span><span class="mapcode-badge">Mapcode: 4 228 355*66</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">⛩️ 供奉日本三大神器之一「草薙劍」的崇高神宮。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 6:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">Kirin亭 (犬山)</h3>
+                <div class="card-location"><span>📍 犬山市</span><span class="mapcode-badge">Mapcode: 70 152 244*33</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍱 在地歷史悠久的食堂，炸豬排與洋食非常受歡迎。</div>
+                </div>
+            </div>
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">☁️</span><span class="day-text">Day 6 (6/4) - <strong>犬山/馬籠宿</strong></span></div>
+                <div class="weather-info"><span class="temp">23°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">AM 09:30</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">犬山城</h3>
+                <div class="card-location"><span>📍 愛知縣犬山市</span><span class="mapcode-badge">Mapcode: 70 152 244*33</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏯 日本最古老國寶天守，位於木曾川旁，風景秀麗。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 12:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">製麵 Misaku (犬山)</h3>
+                <div class="card-location"><span>📍 犬山市</span><span class="mapcode-badge">Mapcode: 70 152 111*22</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍜 犬山城下町附近的精緻自家製麵拉麵店。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">PM 3:30</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">馬籠宿</h3>
+                <div class="card-location"><span>📍 岐阜縣中津川市</span><span class="mapcode-badge">Mapcode: 178 383 428*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏘️ 中山道第43個宿場，保留江戶時代的石板路與木造建築。</div>
+                    <div class="guide-tags"><span class="tag tag-must-eat">必吃：五平餅</span></div>
+                </div>
+            </div>
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">🌤️</span><span class="day-text">Day 7 (6/5) - <strong>奧越前</strong></span></div>
+                <div class="weather-info"><span class="temp">24°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 12:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">蕎麥處 福蕎麥 本店</h3>
+                <div class="card-location"><span>📍 越前大野</span><span class="mapcode-badge">Mapcode: 240 456 111*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍜 大野市最有名的手打蕎麥麵老店，蘿蔔泥風味絕佳。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">PM 2:30</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">越前大野城</h3>
+                <div class="card-location"><span>📍 福井縣大野市</span><span class="mapcode-badge">Mapcode: 240 456 777*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏯 運氣好時能看見被雲海包圍的「天空之城」奇景。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 6:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">秀壽司 (勝山)</h3>
+                <div class="card-location"><span>📍 勝山市</span><span class="mapcode-badge">Mapcode: 240 888 222*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍣 當地評價極高的壽司店，食材新鮮，師傅手藝精湛。</div>
+                </div>
+            </div>
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">☀️</span><span class="day-text">Day 8 (6/6) - <strong>勝山/小松</strong></span></div>
+                <div class="weather-info"><span class="temp">25°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">AM 09:30</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">平泉寺白山神社</h3>
+                <div class="card-location"><span>📍 勝山市</span><span class="mapcode-badge">Mapcode: 240 855 222*14</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">⛩️ 被絕美綠色青苔覆蓋的神社，有「北陸的苔寺」之稱。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 12:00</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">蕎麥處 Matsuya (勝山)</h3>
+                <div class="card-location"><span>📍 勝山市</span><span class="mapcode-badge">Mapcode: 240 888 333*11</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🍜 勝山市區內備受在地人喜愛的蕎麥麵名店。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">PM 1:30</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">勝山城博物館 & 越前大佛</h3>
+                <div class="card-location"><span>📍 勝山市</span><span class="mapcode-badge">Mapcode: 240 888 111*22</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏯 擁有日本最高天守建築與極為壯觀巨大的清大寺大佛。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-restaurant">
+                <div class="card-header"><div class="card-time">PM 6:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
+                <h3 class="card-title">長沖 (小松/海鮮)</h3>
+                <div class="card-location"><span>📍 石川縣小松市</span><span class="mapcode-badge">Mapcode: 120 111 222*33</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🦞 小松的高級海鮮割烹料理，為這趟旅程畫下完美句點。</div>
+                </div>
+            </div>
+
+            <div class="day-weather">
+                <div class="weather-info"><span class="weather-icon">🌤️</span><span class="day-text">Day 9 (6/7) - <strong>賦歸</strong></span></div>
+                <div class="weather-info"><span class="temp">23°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-attraction">
+                <div class="card-header"><div class="card-time">AM 09:30</div><span class="card-category cat-attraction">Attraction</span></div>
+                <h3 class="card-title">安宅住吉神社</h3>
+                <div class="card-location"><span>📍 小松市</span><span class="mapcode-badge">Mapcode: 120 445 666*88</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">⛩️ 祈求突破難關的神社，位於日本海旁，風景遼闊。</div>
+                </div>
+            </div>
+
+            <div class="itinerary-card card-transport">
+                <div class="card-header"><div class="card-time">AM 10:30</div><span class="card-category cat-transport">Transport</span></div>
+                <h3 class="card-title">小松機場 還車 (NISSAN)</h3>
+                <div class="card-location"><span>📍 日產租車 小松機場店</span><span class="mapcode-badge">Mapcode: 120 133 260*20</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🚗 還車前請務必加滿油，並結算 ETC 高速公路費用。搭乘 BR 157 班機返台。</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="tools-page" class="tools-section">
+            
+            <div class="tools-card">
+                <h3 class="tools-title">🚗 租車資訊</h3>
+                <p><strong>租車公司：</strong> NISSAN 租車</p>
+                <p><strong>取車日：</strong> 2026/05/30 (六) 10:30</p>
+                <p><strong>還車日：</strong> 2026/06/07 (日) 10:30</p>
+                <p style="font-size: 0.85rem; color: var(--text-sub); margin-top:8px;">*取車地點為小松機場店，請記得攜帶駕照日文譯本與台灣駕照正本。</p>
+            </div>
+
+            <div class="tools-card">
+                <h3 class="tools-title">✈️ 航班資訊</h3>
+                <p><strong>去程: BR 158</strong> (TPE -> KMQ) - 5/30 06:35-10:25</p>
+                <p><strong>回程: BR 157</strong> (KMQ -> TPE) - 6/7 11:45-14:35</p>
+            </div>
+
+            <div class="tools-card">
+                <h3 class="tools-title">🗺️ 全行程 Mapcode 速查</h3>
+                <div class="mapcode-list">
+                    <div class="mapcode-item"><span>NISSAN租車(小松)</span> <strong>120 133 260*20</strong></div>
+                    <div class="mapcode-item"><span>丸岡城</span> <strong>63 828 810*86</strong></div>
+                    <div class="mapcode-item"><span>三國隱居處</span> <strong>258 034 511*22</strong></div>
+                    <div class="mapcode-item"><span>Comfort Inn 福井</span> <strong>63 502 114*55</strong></div>
+                    <div class="mapcode-item"><span>永平寺</span> <strong>63 836 210*84</strong></div>
+                    <div class="mapcode-item"><span>一乘谷朝倉氏遺跡</span> <strong>63 478 332*14</strong></div>
+                    <div class="mapcode-item"><span>Route Inn 敦賀</span> <strong>162 445 777*33</strong></div>
+                    <div class="mapcode-item"><span>氣比神宮</span> <strong>162 555 111*12</strong></div>
+                    <div class="mapcode-item"><span>彥根城</span> <strong>101 375 707*25</strong></div>
+                    <div class="mapcode-item"><span>大垣城</span> <strong>24 227 410*11</strong></div>
+                    <div class="mapcode-item"><span>郡上八幡城</span> <strong>403 025 262*44</strong></div>
+                    <div class="mapcode-item"><span>名古屋城</span> <strong>4 348 601*15</strong></div>
+                    <div class="mapcode-item"><span>熱田神宮</span> <strong>4 228 355*66</strong></div>
+                    <div class="mapcode-item"><span>犬山城</span> <strong>70 152 244*33</strong></div>
+                    <div class="mapcode-item"><span>馬籠宿 (馬籠館)</span> <strong>178 383 428*11</strong></div>
+                    <div class="mapcode-item"><span>越前大野城</span> <strong>240 456 777*11</strong></div>
+                    <div class="mapcode-item"><span>平泉寺白山神社</span> <strong>240 855 222*14</strong></div>
+                    <div class="mapcode-item"><span>勝山城博物館</span> <strong>240 888 111*22</strong></div>
+                    <div class="mapcode-item"><span>越前大佛 (清大寺)</span> <strong>240 822 333*44</strong></div>
+                    <div class="mapcode-item" style="border:none;"><span>安宅住吉神社</span> <strong>120 445 666*88</strong></div>
+                </div>
+            </div>
+
+            <div class="tools-card">
+                <h3 class="tools-title">🏨 住宿總覽</h3>
+                <p><strong>5/30:</strong> Comfort Inn 福井</p>
+                <p><strong>5/31:</strong> Route Inn 敦賀</p>
+                <p><strong>6/01:</strong> Route Inn 大垣</p>
+                <p><strong>6/02:</strong> 名古屋觀光飯店</p>
+                <p><strong>6/03:</strong> 犬山 Miyako Hotel</p>
+                <p><strong>6/04:</strong> 寅家 和モダンHotel (馬籠宿)</p>
+                <p><strong>6/05:</strong> 勝山 New Hotel</p>
+                <p><strong>6/06:</strong> Route Inn 小松</p>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="showPage('itinerary')">
+            <span class="nav-icon">📅</span><span>行程Companion</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('tools')">
+            <span class="nav-icon">🧳</span><span>工具箱Info</span>
+        </a>
+    </nav>
+
+    <script>
+        function showPage(pageId) {
+            const mainContent = document.getElementById('main-content');
+            const itineraryPage = document.getElementById('itinerary-page');
+            const toolsPage = document.getElementById('tools-page');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            itineraryPage.classList.remove('active');
+            toolsPage.classList.remove('active');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            if (pageId === 'itinerary') {
+                itineraryPage.classList.add('active');
+                mainContent.style.padding = '20px';
+                document.querySelector('.nav-item:nth-child(1)').classList.add('active');
+            } else if (pageId === 'tools') {
+                toolsPage.classList.add('active');
+                mainContent.style.padding = '0px'; 
+                document.querySelector('.nav-item:nth-child(2)').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
