@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="北陸自駕">
     
-    <link rel="apple-touch-icon" href="icon.png?v=2">
+    <link rel="apple-touch-icon" href="icon.png?v=4">
 
     <title>北陸・中部自駕攻略 companion</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
             --accent-indigo: #003066; 
             --accent-green: #377E4D; 
             --accent-orange: #E87A30; 
+            --accent-purple: #6C5CE7; 
             --card-bg: #FFFFFF;
             --card-shadow: 0 4px 12px rgba(0,0,0,0.06);
             --border-radius: 16px;
@@ -49,7 +50,6 @@
 
         main { padding: 20px; }
 
-        /* 分頁顯示邏輯 */
         #itinerary-page { display: none; }
         #itinerary-page.active { display: block; }
         #tools-page { display: none; }
@@ -72,12 +72,14 @@
         .card-attraction { border-left-color: var(--accent-green); }
         .card-restaurant { border-left-color: var(--accent-orange); }
         .card-transport { border-left-color: var(--accent-indigo); }
+        .card-hotel { border-left-color: var(--accent-purple); }
 
         .card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
         .card-category { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; color: white; }
         .cat-attraction { background-color: var(--accent-green); }
         .cat-restaurant { background-color: var(--accent-orange); }
         .cat-transport { background-color: var(--accent-indigo); }
+        .cat-hotel { background-color: var(--accent-purple); }
 
         .card-time { font-size: 0.8rem; color: var(--text-sub); font-weight: bold;}
         .card-title { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
@@ -101,14 +103,11 @@
         .tag-res-id { background-color: #6C5CE7; font-family: monospace; }
         .bold-highlight { font-weight: 700; text-decoration: underline; }
 
-        /* 行車時間軌跡線 */
         .drive-time-container {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             margin: 8px 0;
         }
-        .drive-line {
-            height: 15px; border-left: 2px dashed #D0D0D0;
-        }
+        .drive-line { height: 15px; border-left: 2px dashed #D0D0D0; }
         .drive-badge {
             background-color: #F4F6F9; padding: 4px 12px; border-radius: 12px;
             font-size: 0.75rem; font-weight: bold; color: var(--accent-indigo);
@@ -177,9 +176,8 @@
                 <div class="card-location"><span>📍 日產租車 小松機場店</span><span class="mapcode-badge" onclick="copyText('120 133 260*20')">Mapcode: 120 133 260*20 📋</span></div>
                 <div class="guide-duties">
                     <div class="guide-story">✈️ 抵達後前往櫃檯出示預約單取車，並檢查 ETC 卡片。</div>
-                    <div class="guide-tags"><span class="tag tag-res-id">記得攜帶駕照日文譯本</span></div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.39343,136.40698" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=日産レンタカー+小松空港店" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -196,7 +194,7 @@
                     <div class="guide-story">🏯 日本最古老現存天守之一，外號「霞之城」。<span class="bold-highlight">階梯陡峭需注意安全</span>。</div>
                     <div class="guide-tags"><span class="tag tag-must-buy">必買：丸岡城獨特御朱印</span></div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.15175,136.27301" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=丸岡城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -213,12 +211,40 @@
                     <div class="guide-story">🦀 位於港邊，以新鮮活蟹與海鮮料理聞名，兩人份大餐準備開動！</div>
                     <div class="guide-tags"><span class="tag tag-must-eat">必點：越前海鮮特盛</span></div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.21689,136.14371" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=三国隠居処" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 往福井市區 約 30 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">PM 9:00</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">入住 🛏️ Comfort Inn 福井</h3>
+                <div class="card-location"><span>📍 福井市</span><span class="mapcode-badge" onclick="copyText('63 502 114*55')">Mapcode: 63 502 114*55 📋</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏨 結束第一天的行程，早點休息。</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Comfort+Inn+Fukui" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
                 <div class="weather-info"><span class="weather-icon">☁️</span><span class="day-text">Day 2 (5/31) - <strong>越前文化</strong></span></div>
                 <div class="weather-info"><span class="temp">24°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">AM 08:30</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">出發 🚗 Comfort Inn 福井</h3>
+                <div class="card-location"><span>📍 今日行程開始</span></div>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 往山區 約 30 分鐘</div>
+                <div class="drive-line"></div>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -228,7 +254,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🌲 曹洞宗大本山，被古木環繞的靜謐禪寺。<span class="bold-highlight">必看壯觀的木造迴廊</span>。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.05607,136.35515" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=永平寺" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -242,10 +268,10 @@
                 <h3 class="card-title">Kenzo 蕎麥麵 (松岡)</h3>
                 <div class="card-location"><span>📍 永平寺町</span><span class="mapcode-badge" onclick="copyText('63 743 111*11')">Mapcode: 63 743 111*11 📋</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🍜 當地極高分的越前蘿蔔泥蕎麥麵，麵條帶有嚼勁。</div>
+                    <div class="guide-story">🍜 當地極高分的越前蘿蔔泥蕎麥麵。</div>
                     <div class="guide-tags"><span class="tag tag-must-eat">必吃：辛味蘿蔔泥蕎麥麵</span></div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.09503,136.29743" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=けんぞう蕎麦" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -261,7 +287,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⚔️ 戰國時代的龐大城下町遺跡，被稱為日本的龐貝城。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.99617,136.29524" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=一乗谷朝倉氏遺跡" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -277,12 +303,40 @@
                 <div class="guide-duties">
                     <div class="guide-story">🐟 魚店直營的海鮮餐廳，生魚片新鮮度滿分。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.64551,136.07632" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=まるさん屋+敦賀" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 站前市區 約 5 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">PM 8:00</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">入住 🛏️ Route Inn 敦賀</h3>
+                <div class="card-location"><span>📍 敦賀車站前</span><span class="mapcode-badge" onclick="copyText('162 445 777*33')">Mapcode: 162 445 777*33 📋</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏨 距離餐廳極近，方便休息。</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=ホテルルートイン敦賀駅前" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
                 <div class="weather-info"><span class="weather-icon">☀️</span><span class="day-text">Day 3 (6/1) - <strong>滋賀/大垣</strong></span></div>
                 <div class="weather-info"><span class="temp">25°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">AM 08:30</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">出發 🚗 Route Inn 敦賀</h3>
+                <div class="card-location"><span>📍 今日行程開始</span></div>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 敦賀市區 約 5 分鐘</div>
+                <div class="drive-line"></div>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -292,7 +346,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⛩️ 越前國一宮，擁有日本三大木造大鳥居之一。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.65432,136.07542" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=氣比神宮" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -308,7 +362,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 滋賀縣名店，湯頭清爽卻層次豐富的醬油拉麵。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.27138,136.26251" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=麺屋+江陽軒" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -322,9 +376,9 @@
                 <h3 class="card-title">彥根城</h3>
                 <div class="card-location"><span>📍 滋賀縣彥根市</span><span class="mapcode-badge" onclick="copyText('101 375 707*25')">Mapcode: 101 375 707*25 📋</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🏯 國寶五城之一，可眺望琵琶湖美景，還有可愛的吉祥物彥根喵。</div>
+                    <div class="guide-story">🏯 國寶五城之一，可眺望琵琶湖美景。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.27641,136.25181" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=彦根城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -340,7 +394,23 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍻 在地人推薦的海鮮居酒屋，氣氛熱鬧。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.35824,136.63435" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=大垣魚市場" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 大垣市區 約 10 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">PM 9:00</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">入住 🛏️ Route Inn 大垣</h3>
+                <div class="card-location"><span>📍 大垣市區</span><span class="mapcode-badge" onclick="copyText('24 227 410*11')">Mapcode: 待補 📋</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏨 結束跨縣市的車程，好好休息。</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=ホテルルートイン大垣インター" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -348,15 +418,26 @@
                 <div class="weather-info"><span class="temp">26°C</span></div>
             </div>
 
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">AM 08:30</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">出發 🚗 Route Inn 大垣</h3>
+                <div class="card-location"><span>📍 今日行程開始</span></div>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 大垣市區 約 5 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
             <div class="itinerary-card card-attraction">
                 <div class="card-header"><div class="card-time">AM 09:00</div><span class="card-category cat-attraction">Attraction</span></div>
                 <h3 class="card-title">大垣城</h3>
                 <div class="card-location"><span>📍 大垣市</span><span class="mapcode-badge" onclick="copyText('24 227 410*11')">Mapcode: 24 227 410*11 📋</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🏯 關原之戰西軍的根據地，周圍水鄉風景優美。</div>
-                    <div class="guide-tags"><span class="tag tag-must-eat">必吃：大垣名物 水饅頭</span></div>
+                    <div class="guide-story">🏯 關原之戰西軍的根據地。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.36215,136.61633" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=大垣城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -372,7 +453,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 使用當地清澈湧水製作的頂級蕎麥麵。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.74823,136.95821" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=蕎麦正まつい+郡上八幡" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -388,7 +469,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 日本最美的山城之一，木造重建天守閣。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.75338,136.96317" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=郡上八幡城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -403,9 +484,24 @@
                 <div class="card-location"><span>📍 岐阜市</span><span class="mapcode-badge" onclick="copyText('28 534 111*11')">Mapcode: 28 534 111*11 📋</span></div>
                 <div class="guide-duties">
                     <div class="guide-story">🍜 以超粗麵條與濃郁沾麵聞名的排隊名店。</div>
-                    <div class="guide-tags"><span class="tag tag-must-order">必點：淒平麵 (超寬麵)</span></div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.41215,136.75836" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=らぁ麺+りきどう" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 往名古屋市區 約 45 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">PM 8:30</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">入住 🛏️ 名古屋觀光飯店</h3>
+                <div class="card-location"><span>📍 名古屋市中區</span><span class="mapcode-badge" onclick="copyText('4 287 452*11')">Mapcode: 待補 📋</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏨 進入熱鬧的名古屋市區，飯店環境舒適。</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=名古屋観光ホテル" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -413,14 +509,26 @@
                 <div class="weather-info"><span class="temp">27°C</span></div>
             </div>
 
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">AM 09:30</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">出發 🚗 名古屋觀光飯店</h3>
+                <div class="card-location"><span>📍 今日行程開始</span></div>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 名古屋市區 約 10 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
             <div class="itinerary-card card-attraction">
                 <div class="card-header"><div class="card-time">AM 10:00</div><span class="card-category cat-attraction">Attraction</span></div>
                 <h3 class="card-title">名古屋城</h3>
                 <div class="card-location"><span>📍 名古屋市</span><span class="mapcode-badge" onclick="copyText('4 348 601*15')">Mapcode: 4 348 601*15 📋</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🏯 德川家康下令建造，金鯱是最大特徵。<span class="bold-highlight">必看金碧輝煌的本丸御殿</span>。</div>
+                    <div class="guide-story">🏯 德川家康下令建造，金鯱是最大特徵。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.18485,136.89966" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=名古屋城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -436,7 +544,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 湯底清透、雞油香氣十足的鹽味與醬油拉麵。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.18843,136.88514" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=拉麵藤花+名古屋" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -452,7 +560,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⛩️ 供奉日本三大神器之一「草薙劍」的崇高神宮。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.12591,136.90906" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=熱田神宮" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -468,12 +576,40 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍱 在地歷史悠久的食堂，炸豬排與洋食非常受歡迎。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.37877,136.94523" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=キリン亭+犬山" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 犬山市區 約 10 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">PM 8:00</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">入住 🛏️ 犬山 Miyako Hotel</h3>
+                <div class="card-location"><span>📍 犬山車站前</span><span class="mapcode-badge" onclick="copyText('70 152 244*33')">Mapcode: 待補 📋</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏨 方便明日早上的犬山城行程。</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=犬山ミヤコホテル" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
                 <div class="weather-info"><span class="weather-icon">☁️</span><span class="day-text">Day 6 (6/4) - <strong>犬山/馬籠宿</strong></span></div>
                 <div class="weather-info"><span class="temp">23°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">AM 09:00</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">出發 🚗 犬山 Miyako Hotel</h3>
+                <div class="card-location"><span>📍 今日行程開始</span></div>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 犬山市區 約 5 分鐘</div>
+                <div class="drive-line"></div>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -483,7 +619,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 日本最古老國寶天守，位於木曾川旁，風景秀麗。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.38827,136.93922" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=犬山城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -499,7 +635,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 犬山城下町附近的精緻自家製麵拉麵店。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.38166,136.94191" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=製麺+Misaku+犬山" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -510,13 +646,28 @@
 
             <div class="itinerary-card card-attraction">
                 <div class="card-header"><div class="card-time">PM 3:30</div><span class="card-category cat-attraction">Attraction</span></div>
-                <h3 class="card-title">馬籠宿</h3>
+                <h3 class="card-title">馬籠宿 散策</h3>
                 <div class="card-location"><span>📍 岐阜縣中津川市</span><span class="mapcode-badge" onclick="copyText('178 383 428*11')">Mapcode: 178 383 428*11 📋</span></div>
                 <div class="guide-duties">
                     <div class="guide-story">🏘️ 中山道第43個宿場，保留江戶時代的石板路與木造建築。</div>
-                    <div class="guide-tags"><span class="tag tag-must-eat">必吃：五平餅</span></div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.52697,137.56834" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=馬籠宿" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚶 步行前往民宿 約 5 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">PM 5:30</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">入住 🛏️ 寅家 (一泊二食)</h3>
+                <div class="card-location"><span>📍 馬籠宿內</span><span class="mapcode-badge" onclick="copyText('178 383 428*11')">Mapcode: 178 383 428*11 📋</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏨 享受古民宿氛圍與豐盛的在地晚餐。</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=馬籠宿+寅家" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -524,14 +675,26 @@
                 <div class="weather-info"><span class="temp">24°C</span></div>
             </div>
 
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">AM 09:30</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">出發 🚗 寅家 (馬籠宿)</h3>
+                <div class="card-location"><span>📍 享用完早餐後準備長途跋涉</span></div>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 往奧越前 (山路多) 約 2.5 小時</div>
+                <div class="drive-line"></div>
+            </div>
+
             <div class="itinerary-card card-restaurant">
                 <div class="card-header"><div class="card-time">PM 12:30</div><span class="card-category cat-restaurant">Restaurant</span></div>
                 <h3 class="card-title">蕎麥處 福蕎麥 本店</h3>
                 <div class="card-location"><span>📍 越前大野</span><span class="mapcode-badge" onclick="copyText('240 456 111*11')">Mapcode: 240 456 111*11 📋</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🍜 大野市最有名的手打蕎麥麵老店，蘿蔔泥風味絕佳。*(注意：從馬籠宿開來約需 2.5 小時，請提早出發)*</div>
+                    <div class="guide-story">🍜 大野市最有名的手打蕎麥麵老店。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.98144,136.48625" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=そば処+福そば+本店" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -547,7 +710,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 運氣好時能看見被雲海包圍的「天空之城」奇景。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=35.98563,136.48135" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=越前大野城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -561,14 +724,42 @@
                 <h3 class="card-title">秀壽司 (勝山)</h3>
                 <div class="card-location"><span>📍 勝山市</span><span class="mapcode-badge" onclick="copyText('240 888 222*11')">Mapcode: 240 888 222*11 📋</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🍣 當地評價極高的壽司店，食材新鮮，師傅手藝精湛。</div>
+                    <div class="guide-story">🍣 當地評價極高的壽司店，食材新鮮。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.06172,136.50531" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=秀寿し+勝山" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 勝山市區 約 5 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">PM 8:00</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">入住 🛏️ 勝山 New Hotel</h3>
+                <div class="card-location"><span>📍 勝山市</span><span class="mapcode-badge" onclick="copyText('240 888 222*11')">Mapcode: 待補 📋</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏨 體驗完奧越前的風光，在當地飯店休息。</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=勝山ニューホテル" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
                 <div class="weather-info"><span class="weather-icon">☀️</span><span class="day-text">Day 8 (6/6) - <strong>勝山/小松</strong></span></div>
                 <div class="weather-info"><span class="temp">25°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">AM 09:00</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">出發 🚗 勝山 New Hotel</h3>
+                <div class="card-location"><span>📍 今日行程開始</span></div>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 往山區 約 15 分鐘</div>
+                <div class="drive-line"></div>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -578,7 +769,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⛩️ 被絕美綠色青苔覆蓋的神社，有「北陸的苔寺」之稱。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.04618,136.52731" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=平泉寺白山神社" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -594,7 +785,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 勝山市區內備受在地人喜愛的蕎麥麵名店。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.06587,136.49514" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=そば処+まつや+勝山" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -610,7 +801,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 擁有日本最高天守建築與極為壯觀巨大的清大寺大佛。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.05942,136.51624" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=越前大仏" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -626,12 +817,40 @@
                 <div class="guide-duties">
                     <div class="guide-story">🦞 小松的高級海鮮割烹料理，為這趟旅程畫下完美句點。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.40243,136.45236" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=長沖+小松" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 小松市區 約 10 分鐘</div>
+                <div class="drive-line"></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">PM 8:30</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">入住 🛏️ Route Inn 小松</h3>
+                <div class="card-location"><span>📍 小松市</span><span class="mapcode-badge" onclick="copyText('120 111 222*33')">Mapcode: 待補 📋</span></div>
+                <div class="guide-duties">
+                    <div class="guide-story">🏨 旅途的最後一晚，打包行李準備明日回程。</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=ルートイン+グランティア小松エアポート" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
                 <div class="weather-info"><span class="weather-icon">🌤️</span><span class="day-text">Day 9 (6/7) - <strong>賦歸</strong></span></div>
                 <div class="weather-info"><span class="temp">23°C</span></div>
+            </div>
+
+            <div class="itinerary-card card-hotel">
+                <div class="card-header"><div class="card-time">AM 09:00</div><span class="card-category cat-hotel">Hotel</span></div>
+                <h3 class="card-title">出發 🚗 Route Inn 小松</h3>
+                <div class="card-location"><span>📍 前往最終站</span></div>
+            </div>
+
+            <div class="drive-time-container">
+                <div class="drive-line"></div>
+                <div class="drive-badge">🚗 往海邊 約 15 分鐘</div>
+                <div class="drive-line"></div>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -641,7 +860,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⛩️ 祈求突破難關的神社，位於日本海旁，風景遼闊。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.42531,136.41724" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=安宅住吉神社" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="drive-time-container">
@@ -657,7 +876,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🚗 還車前請務必加滿油，並結算 ETC 高速公路費用。準備搭乘 BR 157 班機。</div>
                 </div>
-                <a href="https://maps.apple.com/?daddr=36.39343,136.40698" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=日産レンタカー+小松空港店" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
         </div>
@@ -730,7 +949,6 @@
     <div id="toast">已複製 Mapcode</div>
 
     <script>
-        // 分頁切換功能
         function showPage(pageId) {
             const itineraryPage = document.getElementById('itinerary-page');
             const toolsPage = document.getElementById('tools-page');
@@ -751,7 +969,6 @@
             }
         }
 
-        // 點擊複製功能與 Toast 動畫
         function copyText(text) {
             navigator.clipboard.writeText(text).then(function() {
                 const toast = document.getElementById("toast");
