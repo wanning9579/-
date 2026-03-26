@@ -7,7 +7,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="北陸自駕">
-    <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Car_icon_alone.png/120px-Car_icon_alone.png">
+    
+    <link rel="apple-touch-icon" href="icon.png">
 
     <title>北陸・中部自駕攻略 companion</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -16,7 +17,6 @@
             --bg-color: #FDFDFD; 
             --text-main: #333333;
             --text-sub: #888888;
-            --accent-red: #D7282F; 
             --accent-indigo: #003066; 
             --accent-green: #377E4D; 
             --accent-orange: #E87A30; 
@@ -52,8 +52,7 @@
         .day-weather {
             background-color: #F0F4F8; padding: 12px 16px; border-radius: 12px;
             margin-bottom: 16px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between;
-            font-size: 0.9rem;
-            border-left: 4px solid var(--accent-indigo);
+            font-size: 0.9rem; border-left: 4px solid var(--accent-indigo);
         }
         .weather-info { display: flex; align-items: center; gap: 8px; }
         .temp { font-weight: 500; }
@@ -125,10 +124,10 @@
 
     <header>
         <div>
-            <h1>北陸・中部自駕攻略 companion</h1>
-            <div class="date-range">2026/5/30 - 6/7</div>
+            <h1>北陸・中部自駕攻略</h1>
+            <div class="date-range">2026/05/30 - 06/07</div>
         </div>
-        <div style="color: var(--accent-indigo);">🚗</div>
+        <div style="color: var(--accent-indigo); font-size: 1.5rem;">🚗</div>
     </header>
 
     <main id="main-content">
@@ -144,8 +143,10 @@
                 <h3 class="card-title">小松機場 取車 (NISSAN)</h3>
                 <div class="card-location"><span>📍 日產租車 小松機場店</span><span class="mapcode-badge">Mapcode: 120 133 260*20</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">✈️ 航班抵達後，前往櫃檯出示預約單取車，檢查 ETC 卡片。</div>
+                    <div class="guide-story">✈️ 抵達後前往櫃檯出示預約單取車，並檢查 ETC 卡片。</div>
+                    <div class="guide-tags"><span class="tag tag-res-id">記得攜帶駕照日文譯本</span></div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=日產租車+小松機場店" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -153,9 +154,10 @@
                 <h3 class="card-title">丸岡城</h3>
                 <div class="card-location"><span>📍 福井縣坂井市</span><span class="mapcode-badge">Mapcode: 63 828 810*86</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🏯 日本最古老現存天守之一，外號「霞之城」。階梯陡峭需注意。</div>
+                    <div class="guide-story">🏯 日本最古老現存天守之一，外號「霞之城」。<span class="bold-highlight">階梯陡峭需注意安全</span>。</div>
                     <div class="guide-tags"><span class="tag tag-must-buy">必買：丸岡城獨特御朱印</span></div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=丸岡城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -163,9 +165,10 @@
                 <h3 class="card-title">三國隱居處 (海鮮/螃蟹)</h3>
                 <div class="card-location"><span>📍 三國港</span><span class="mapcode-badge">Mapcode: 258 034 511*22</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🦀 位於港邊，以新鮮活蟹與海鮮料理聞名，補充優質高蛋白。</div>
+                    <div class="guide-story">🦀 位於港邊，以新鮮活蟹與海鮮料理聞名，兩人份大餐準備開動！</div>
                     <div class="guide-tags"><span class="tag tag-must-eat">必點：越前海鮮特盛</span></div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=三國隱居處" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -178,8 +181,9 @@
                 <h3 class="card-title">永平寺</h3>
                 <div class="card-location"><span>📍 福井縣吉田郡</span><span class="mapcode-badge">Mapcode: 63 836 210*84</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🌲 曹洞宗大本山，被古木環繞的靜謐禪寺。<span class="bold-highlight">必看</span> 壯觀的木造迴廊。</div>
+                    <div class="guide-story">🌲 曹洞宗大本山，被古木環繞的靜謐禪寺。<span class="bold-highlight">必看壯觀的木造迴廊</span>。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=永平寺" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -190,6 +194,7 @@
                     <div class="guide-story">🍜 當地極高分的越前蘿蔔泥蕎麥麵，麵條帶有嚼勁。</div>
                     <div class="guide-tags"><span class="tag tag-must-eat">必吃：辛味蘿蔔泥蕎麥麵</span></div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=けんぞう蕎麦" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -199,6 +204,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⚔️ 戰國時代的龐大城下町遺跡，被稱為日本的龐貝城。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=一乗谷朝倉氏遺跡" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -208,6 +214,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🐟 魚店直營的海鮮餐廳，生魚片新鮮度滿分。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=まるさん屋" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -222,6 +229,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⛩️ 越前國一宮，擁有日本三大木造大鳥居之一。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=氣比神宮" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -231,6 +239,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 滋賀縣名店，湯頭清爽卻層次豐富的醬油拉麵。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=麺や江陽軒" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -240,6 +249,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 國寶五城之一，可眺望琵琶湖美景，還有可愛的吉祥物彥根喵。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=彦根城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -249,6 +259,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍻 在地人推薦的海鮮居酒屋，氣氛熱鬧。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=大垣魚市場" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -264,6 +275,7 @@
                     <div class="guide-story">🏯 關原之戰西軍的根據地，周圍水鄉風景優美。</div>
                     <div class="guide-tags"><span class="tag tag-must-eat">必吃：大垣名物 水饅頭</span></div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=大垣城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -273,6 +285,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 使用當地清澈湧水製作的頂級蕎麥麵。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=そば正まつい" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -282,6 +295,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 日本最美的山城之一，木造重建天守閣。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=郡上八幡城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -292,6 +306,7 @@
                     <div class="guide-story">🍜 以超粗麵條與濃郁沾麵聞名的排隊名店。</div>
                     <div class="guide-tags"><span class="tag tag-must-order">必點：淒平麵 (超寬麵)</span></div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=りきどう" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -304,8 +319,9 @@
                 <h3 class="card-title">名古屋城</h3>
                 <div class="card-location"><span>📍 名古屋市</span><span class="mapcode-badge">Mapcode: 4 348 601*15</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🏯 德川家康下令建造，金鯱是最大特徵。<span class="bold-highlight">必看</span> 金碧輝煌的本丸御殿。</div>
+                    <div class="guide-story">🏯 德川家康下令建造，金鯱是最大特徵。<span class="bold-highlight">必看金碧輝煌的本丸御殿</span>。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=名古屋城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -315,6 +331,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 湯底清透、雞油香氣十足的鹽味與醬油拉麵。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=らぁ麺藤花" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -324,6 +341,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⛩️ 供奉日本三大神器之一「草薙劍」的崇高神宮。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=熱田神宮" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -333,6 +351,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍱 在地歷史悠久的食堂，炸豬排與洋食非常受歡迎。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=キリン亭+犬山" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -347,6 +366,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 日本最古老國寶天守，位於木曾川旁，風景秀麗。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=犬山城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -356,6 +376,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 犬山城下町附近的精緻自家製麵拉麵店。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=製麺みさく" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -366,6 +387,7 @@
                     <div class="guide-story">🏘️ 中山道第43個宿場，保留江戶時代的石板路與木造建築。</div>
                     <div class="guide-tags"><span class="tag tag-must-eat">必吃：五平餅</span></div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=馬籠宿" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -380,6 +402,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 大野市最有名的手打蕎麥麵老店，蘿蔔泥風味絕佳。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=福そば本店" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -389,6 +412,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 運氣好時能看見被雲海包圍的「天空之城」奇景。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=越前大野城" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -398,6 +422,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍣 當地評價極高的壽司店，食材新鮮，師傅手藝精湛。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=秀寿司+勝山" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -412,6 +437,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⛩️ 被絕美綠色青苔覆蓋的神社，有「北陸的苔寺」之稱。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=平泉寺白山神社" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -421,6 +447,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🍜 勝山市區內備受在地人喜愛的蕎麥麵名店。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=そば処まつや" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-attraction">
@@ -430,6 +457,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🏯 擁有日本最高天守建築與極為壯觀巨大的清大寺大佛。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=越前大仏" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-restaurant">
@@ -439,6 +467,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">🦞 小松的高級海鮮割烹料理，為這趟旅程畫下完美句點。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=長沖" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="day-weather">
@@ -453,6 +482,7 @@
                 <div class="guide-duties">
                     <div class="guide-story">⛩️ 祈求突破難關的神社，位於日本海旁，風景遼闊。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=安宅住吉神社" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
             <div class="itinerary-card card-transport">
@@ -460,8 +490,9 @@
                 <h3 class="card-title">小松機場 還車 (NISSAN)</h3>
                 <div class="card-location"><span>📍 日產租車 小松機場店</span><span class="mapcode-badge">Mapcode: 120 133 260*20</span></div>
                 <div class="guide-duties">
-                    <div class="guide-story">🚗 還車前請務必加滿油，並結算 ETC 高速公路費用。搭乘 BR 157 班機返台。</div>
+                    <div class="guide-story">🚗 還車前請務必加滿油，並結算 ETC 高速公路費用。準備搭乘 BR 157 班機。</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=日產租車+小松機場店" class="nav-btn" target="_blank"><span>🗺️ 導航</span></a>
             </div>
 
         </div>
